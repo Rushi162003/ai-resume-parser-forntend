@@ -1,0 +1,15 @@
+# For Node.js projects
+node_modules/
+.env
+.env.local
+dist/
+build/
+.DS_Store
+
+# For Python projects
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Add other patterns based on your project type
