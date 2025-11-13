@@ -140,37 +140,36 @@ export async function generateContent({
 /**
  * Generate job description or enhance job posting content
  */
-// export async function generateJobDescription(jobDetails: {
-//   title?: string;
-//   location?: string;
-//   type?: string;
-//   requirements?: string;
-//   responsibilities?: string;
-// }): Promise<AIResponse> {
-//   const prompt = `Create a professional job description for the following position:
+export async function generateJobDescription(jobDetails: {
+  title?: string;
+  location?: string;
+  type?: string;
+  requirements?: string;
+  responsibilities?: string;
+}): Promise<AIResponse> {
+  const prompt = `Create a professional job description for the following position:
 
-// Job Title: ${jobDetails.title || "Not specified"}
-// Location: ${jobDetails.location || "Not specified"}
-// Type: ${jobDetails.type || "Not specified"}
-// Requirements: ${jobDetails.requirements || "Not specified"}
-// Responsibilities: ${jobDetails.responsibilities || "Not specified"}
+Job Title: ${jobDetails.title || "Not specified"}
+Location: ${jobDetails.location || "Not specified"}
+Type: ${jobDetails.type || "Not specified"}
+Requirements: ${jobDetails.requirements || "Not specified"}
+Responsibilities: ${jobDetails.responsibilities || "Not specified"}
 
-// Please generate a comprehensive, professional job description that includes:
-// 1. A compelling job summary
-// 2. Key responsibilities
-// 3. Required qualifications
-// 4. Preferred qualifications
-// 5. Benefits and perks
+Please generate a comprehensive, professional job description that includes:
+1. A compelling job summary
+2. Key responsibilities
+3. Required qualifications
+4. Preferred qualifications
+5. Benefits and perks
 
-// Format the response in a clear, professional manner suitable for a job posting.`;
+Format the response in a clear, professional manner suitable for a job posting.`;
 
-//   return generateContent({
-//     prompt,
-//     model: "gemini-2.0-flash-exp",
-//     temperature: 0.7,
-//     maxTokens: 2048,
-//   });
-// }
+  return generateContent({
+    prompt,
+    model: "gemini-2.0-flash-exp",
+    temperature: 0.7,
+  });
+}
 
 /**
  * Parse and extract job information from a job posting text

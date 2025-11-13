@@ -14,7 +14,6 @@ const Page = () => {
     const [jobResume, setJobResume] = useState<File | null>(null);
     const [loading, setLoading] = useState(false);
     const [pdfPreviewUrl, setPdfPreviewUrl] = useState<string | null>(null);
-    const [matchResult, setMatchResult] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
     useEffect(() => {
@@ -36,7 +35,6 @@ const Page = () => {
         const file = e.target.files?.[0] || null;
         if (file && file.type === 'application/pdf') {
             setJobResume(file);
-            setMatchResult(null);
             setError(null);
         } else {
             alert("Please upload a PDF file");
@@ -51,7 +49,6 @@ const Page = () => {
 
         setLoading(true);
         setError(null);
-        setMatchResult(null);
 
         try {
             // Step 1: Extract text from PDF
@@ -68,7 +65,6 @@ const Page = () => {
                 throw new Error(matchResponse.error || "Failed to analyze resume match");
             }
 
-            setMatchResult(matchResponse.text);
             // Store result in sessionStorage for the result page
             sessionStorage.setItem('resumeMatchResult', matchResponse.text);
             router.push('/job-posting/result');
@@ -90,7 +86,6 @@ const Page = () => {
                     {/* <JobPostingForm /> */}
                     <Textarea rows={32} placeholder="Enter job description" className='w-full border-1 border-gray-500 rounded-md' value={jobDescription} onChange={(e) => {
                         setJobDescription(e.target.value);
-                        setMatchResult(null);
                         setError(null);
                     }} />
                     <Button type="submit" className='w-[50%]' onClick={handleSubmit} disabled={jobDescription.length === 0 || jobResume === null || loading}>
